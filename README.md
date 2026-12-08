@@ -1,5 +1,4 @@
 # Heron
-
 Phishing detector for emails
 
 ## Installation
