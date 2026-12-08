@@ -35,3 +35,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "C4", "S"]  # S = security rules (ban
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["E501", "S101"]  # pytest uses plain assert
+
+[tool.mypy]
+strict = true
+files = ["src"]
