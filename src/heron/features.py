@@ -14,8 +14,19 @@ W_REPLY_TO_MISMATCH = 2
 
 BRANDS = ["paypal", "microsoft", "amazon"]
 
-KEYWORDS = ["urgent", "verify", "suspended", "password", "expires", "act now",
-            "congratulations", "winner", "claim", "immediately", "gift card"]
+KEYWORDS = [
+    "urgent",
+    "verify",
+    "suspended",
+    "password",
+    "expires",
+    "act now",
+    "congratulations",
+    "winner",
+    "claim",
+    "immediately",
+    "gift card",
+]
 
 _IP_URL_RE = re.compile("https?://[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+")
 
@@ -39,8 +50,7 @@ def link_score(email: ParsedEmail) -> int:
 def brand_score(email: ParsedEmail) -> int:
     """Points when the sender name claims a brand but the address is elsewhere."""
     low = email.sender.lower()
-    return sum(W_BRAND_MISMATCH for brand in BRANDS
-               if brand in low and brand + ".com" not in low)
+    return sum(W_BRAND_MISMATCH for brand in BRANDS if brand in low and brand + ".com" not in low)
 
 
 def auth_score(email: ParsedEmail) -> int:
